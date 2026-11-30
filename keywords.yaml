@@ -1,0 +1,149 @@
+# ============================================================
+#  Filtres thématiques
+#  strong : un seul terme suffit à retenir l'article
+#  weak   : termes ambigus ("europe" = Europe 1, championnat d'Europe...)
+#           retenus aussi, mais marqués "weak" pour tri ultérieur
+#  Le collecteur privilégie le rappel (ne rien manquer) ;
+#  le tri de précision est fait à la lecture du digest.
+# ============================================================
+
+ue:
+  strong:
+  - commission européenne
+  - union européenne
+  - parlement européen
+  - conseil européen
+  - conseil de l'union
+  - von der leyen
+  - commissaire européen
+  - commissaire européenne
+  - eurodéputé
+  - eurodéputée
+  - députés européens
+  - directive européenne
+  - règlement européen
+  - législation européenne
+  - banque centrale européenne
+  - bce
+  - cour de justice de l'union
+  - cjue
+  - zone euro
+  - eurogroupe
+  - sommet européen
+  - présidence de l'union
+  - budget européen
+  - fonds européens
+  - feder
+  - fse
+  - politique agricole commune
+  - pac
+  - mercosur
+  - pacte vert
+  - green deal
+  - élargissement de l'ue
+  - espace schengen
+  - frontex
+  - euro numérique
+  - digital services act
+  - digital markets act
+  - ai act
+  - bruxelles
+  - strasbourg parlement
+  - metsola
+  - antónio costa
+  - antonio costa
+  - kaja kallas
+  - séjourné
+  - sejourne
+  - erasmus
+  - politique de cohésion
+  - semestre européen
+  - procédure d'infraction
+  - aide d'état
+  - aides d'état
+  weak:
+  - europe
+  - européen
+  - européenne
+  - européens
+  - européennes
+  - ue
+  - communautaire
+  exclude:
+  - championnat d'europe
+  - coupe d'europe
+  - ligue europa
+  - europa league
+  - europe 1
+  - euroligue
+  - eurobasket
+  - euromillions
+  - euro 2028
+  - euro 2027
+  - euro féminin
+  - tour d'europe
+  - miss europe
+  - conseil de l'europe
+  - cour européenne des droits de l'homme
+  - cedh
+presidentielle:
+  strong:
+  - présidentielle
+  - élection présidentielle
+  - candidat à la présidentielle
+  - candidate à la présidentielle
+  - course à l'élysée
+  - élysée 2027
+  - intentions de vote
+  - sondage présidentielle
+  - primaire à droite
+  - primaire de la droite
+  - primaire à gauche
+  - primaire des écologistes
+  course:
+  - '2027'
+  - primaire
+  - candidature
+  - investiture
+  - sondage
+  - meeting
+  - campagne
+  - électorat
+  - élection
+  - débat télévisé
+  - ralliement
+  - parrainages
+  - second tour
+  - premier tour
+  - programme présidentiel
+  personnalites:
+  - bardella
+  - marine le pen
+  - retailleau
+  - édouard philippe
+  - edouard philippe
+  - mélenchon
+  - melenchon
+  - attal
+  - darmanin
+  - glucksmann
+  - wauquiez
+  - ruffin
+  - olivier faure
+  - tondelier
+  - roussel
+  - lecornu
+  - borne
+  - le maire
+  - zemmour
+  - ciotti
+  - autain
+  - jadot
+  - hidalgo
+  - sarkozy
+  - hollande
+  - macron
+
+# Mots vides français (une seule chaîne, découpée côté code)
+stopwords: >
+  le la les un une des du de d l et ou a à au aux en dans sur sous pour par avec sans contre vers chez ce ces cet cette son sa ses leur leurs mon ma mes notre nos votre vos qui que quoi dont où il elle ils elles on nous vous je tu se est sont était étaient sera seront ont avait avaient aura auront été être avoir fait faire plus moins très bien tout tous toute toutes autre autres même aussi encore déjà après avant depuis entre pendant alors donc mais car si ne pas ni comme quand comment pourquoi cela ça y lui eux ans an heures heure euros million millions milliard milliards via selon face près ici là cest dun dune nest sest jusqu lors hui mort morts nouveau nouvelle nouveaux nouvelles grand grande petit petite premier première deux trois ville commune habitants vidéo photos direct info infos article point points jour jours semaine mois année années soir matin cas suite raison lieu part fois monde gens homme femme ans lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier février mars avril mai juin juillet aout août septembre octobre novembre decembre décembre weekend vote votes video videos live
