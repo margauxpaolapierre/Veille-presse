@@ -1,8 +1,12 @@
+yaml
 name: Collecte veille presse
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "15 6,7 * * *"
+    - cron: "45 11,12 * * *"
+    - cron: "45 17,18 * * *"
+    - cron: "0 2,9,15,22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,6 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: veille-data-${{ github.run_id }}
+          restore-keys: veille-data-
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,17 +39,18 @@ jobs:
       - name: Collecte
         run: python collect.py
 
-      - name: Commit du digest
+      - name: Publication du digest
         run: |
           git config user.name  "veille-bot"
           git config user.email "veille-bot@users.noreply.github.com"
-          mkdir -p data digest
-          git add -A data digest
+          git rm -r --cached data --quiet 2>/dev/null || true
+          mkdir -p digest
+          git add -A digest
           if git diff --cached --quiet; then
             echo "Rien de neuf."
             exit 0
           fi
-          git commit -m "collecte $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git commit -m "digest $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3; do
             git pull --rebase --autostash && git push && exit 0
             echo "nouvelle tentative $i"; sleep 5
