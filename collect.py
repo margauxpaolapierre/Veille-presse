@@ -13,7 +13,7 @@ Usage :
 """
 from __future__ import annotations
 
-import argparse, hashlib, json, math, os, re, sys, unicodedata
+import argparse, gzip, hashlib, json, math, os, re, sys, unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -190,7 +190,7 @@ def tfidf(items: list, stop: set):
         sets.append(set(t))
     return toks, df, idf, vecs, sets
 
-def topics(items: list, stop: set, top: int = 30, min_sources: int = 3) -> list[dict]:
+def topics(items: list, stop: set, top: int = 20, min_sources: int = 3) -> list[dict]:
     """Sujets classés par NOMBRE DE SOURCES DISTINCTES qui les mentionnent.
     C'est la mesure qui répond à "les 5 sujets les plus mentionnés" : robuste
     aux formulations différentes, là où le regroupement de documents échoue."""
@@ -245,15 +245,15 @@ def topics(items: list, stop: set, top: int = 30, min_sources: int = 3) -> list[
             if m["src"] not in seen or len(heads) < 4:
                 seen.add(m["src"])
                 heads.append({"src": m["src"], "title": m["title"],
-                              "time": m["time"], "link": m["link"]})
-            if len(heads) >= 8:
+                              "time": m["time"][11:16], "link": m["link"]})
+            if len(heads) >= 6:
                 break
         titles = {norm_key(m["title"]) for m in mem}
         out.append({
             "sujet": g, "n_sources": len(d["srcs"]), "n_items": len(set(d["idx"])),
             "poids": round(len(d["srcs"]) * idf.get(g, 1.0), 2),
             "syndique": len(mem) >= 4 and len(titles) <= max(1, len(mem) // 3),
-            "signature": g, "sources": sorted(d["srcs"])[:25], "titres": heads,
+            "signature": g, "sources": sorted(d["srcs"])[:20], "titres": heads,
         })
     out.sort(key=lambda c: (-c["n_sources"], -c["n_items"]))
     return out[:top]
@@ -362,8 +362,13 @@ def thematic(items: list, kw: dict) -> dict:
     for lst in (ue, core, pers):
         lst.sort(key=key, reverse=True)
     ue.sort(key=lambda x: 0 if x["tier"] == "strong" else 1)
-    return {"ue": ue, "presidentielle_core": core,
-            "presidentielle_personnalites": pers[:80]}
+    slim = lambda L: [{"src": x["src"], "title": x["title"],
+                       "time": x["time"][11:16], "link": x["link"],
+                       "match": x["match"][:3],
+                       **({"tier": x["tier"]} if "tier" in x else {})}
+                      for x in L]
+    return {"ue": slim(ue), "presidentielle_core": slim(core[:120]),
+            "presidentielle_personnalites": slim(pers[:40])}
 
 # ------------------------------------------------------------------ pipeline
 def accumulate(items: list) -> list:
@@ -381,22 +386,29 @@ def accumulate(items: list) -> list:
     return merged, len(added), path.name
 
 def window_bounds(slot: str) -> tuple[datetime, datetime, str]:
+    """Trois créneaux jointifs, qui couvrent la journée sans trou ni recouvrement.
+       matin 8h30 : la veille 20h -> maintenant
+       midi  14h  : ce matin 8h30 -> maintenant
+       soir  20h  : cet après-midi 14h -> maintenant"""
     now = datetime.now(PARIS)
     if slot == "auto":
-        slot = "matin" if now.hour < 13 else "soir"
-    if slot == "matin":                      # veille 17h → maintenant
-        start = (now - timedelta(days=1)).replace(hour=17, minute=0,
-                                                  second=0, microsecond=0)
-    else:                                    # ce matin 7h → maintenant
-        start = now.replace(hour=7, minute=0, second=0, microsecond=0)
-        if start > now:
-            start = now - timedelta(hours=10)
+        slot = "matin" if now.hour < 11 else ("midi" if now.hour < 17 else "soir")
+    j = lambda h, m=0: now.replace(hour=h, minute=m, second=0, microsecond=0)
+    if slot == "matin":
+        start = j(20) - timedelta(days=1)
+    elif slot == "midi":
+        start = j(8, 30)
+    else:
+        start = j(14)
+    if start > now:
+        start = now - timedelta(hours=6)
     return start, now, slot
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="santé des flux")
-    ap.add_argument("--slot", default="auto", choices=["auto", "matin", "soir"])
+    ap.add_argument("--slot", default="auto",
+                    choices=["auto", "matin", "midi", "soir"])
     args = ap.parse_args()
 
     feeds = yaml.safe_load((ROOT / "feeds.yaml").read_text("utf-8"))
@@ -429,10 +441,11 @@ def main() -> int:
     win = [it for it in merged if it["time"] >= start.isoformat()]
 
     prev = {}
-    latest = DIGEST / "latest.json"
+    latest = DIGEST / "latest.json.gz"
     if latest.exists():
         try:
-            p = json.loads(latest.read_text("utf-8"))
+            with gzip.open(latest, "rt", encoding="utf-8") as fh:
+                p = json.load(fh)
             for dim in ("national", "pqr"):
                 for c in p.get(dim, {}).get("sujets", []):
                     prev[(dim, c["signature"])] = c["n_sources"]
@@ -457,18 +470,17 @@ def main() -> int:
             c["nouveau"] = before is None
             c["delta"] = None if before is None else c["n_sources"] - before
         digest[dim] = {"n_items": len(sub), "sujets": tp,
-                       "reprises": cluster(sub, stop)[:15],
+                       "reprises": cluster(sub, stop)[:8],
                        **thematic(sub, kw)}
 
     DIGEST.mkdir(exist_ok=True)
     for folder, keep in ((DATA, 60), (DIGEST, 120)):
-        olds = sorted(p for p in folder.glob("*.json") if p.name != "latest.json")
+        olds = sorted(p for p in folder.glob("*.json") if "latest" not in p.name)
         for p in olds[:-keep]:
             p.unlink(missing_ok=True)
-    stamp = datetime.now(PARIS).strftime("%Y-%m-%d_%H%M")
-    blob = json.dumps(digest, ensure_ascii=False, indent=1)
-    (DIGEST / f"{stamp}.json").write_text(blob, "utf-8")
-    latest.write_text(blob, "utf-8")
+    blob = json.dumps(digest, ensure_ascii=False)
+    with gzip.open(latest, "wt", encoding="utf-8") as fh:
+        fh.write(blob)
 
     s = digest["stats"]
     print(f"[{digest['generated_at']}] slot={slot} "
@@ -478,7 +490,8 @@ def main() -> int:
           f"{len(digest['national']['ue'])} UE | "
           f"pqr {len(digest['pqr']['sujets'])} sujets / "
           f"{len(digest['pqr']['ue'])} UE | "
-          f"{s['sources_ko']} sources muettes | digest {len(blob)//1024} Ko")
+          f"{s['sources_ko']} sources muettes | "
+          f"digest {latest.stat().st_size // 1024} Ko compressé")
     return 0
 
 if __name__ == "__main__":
