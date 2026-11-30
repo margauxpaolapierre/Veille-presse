@@ -1,0 +1,47 @@
+name: Collecte veille presse
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Collecte
+        run: python collect.py
+
+      - name: Commit du digest
+        run: |
+          git config user.name  "veille-bot"
+          git config user.email "veille-bot@users.noreply.github.com"
+          mkdir -p data digest
+          git add -A data digest
+          if git diff --cached --quiet; then
+            echo "Rien de neuf."
+            exit 0
+          fi
+          git commit -m "collecte $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "nouvelle tentative $i"; sleep 5
+          done
+          exit 1
