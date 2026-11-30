@@ -100,6 +100,9 @@ def pull(src: dict, dim: str) -> dict:
             tags = getattr(e, "tags", None) or []
             items.append({
                 "src": src["name"], "dim": dim, "title": title,
+                # « Le Parisien » et « Le Parisien / Politique » sont UN seul
+                # titre de presse : c'est "pub" qui sert à compter.
+                "pub": src["name"].split(" / ")[0],
                 "summary": clean_html(getattr(e, "summary", "")),
                 "link": getattr(e, "link", ""),
                 "time": entry_time(e, now).isoformat(),
@@ -201,7 +204,7 @@ def topics(items: list, stop: set, top: int = 20, min_sources: int = 3) -> list[
     by_gram = defaultdict(lambda: {"srcs": set(), "idx": []})
     for i, (it, t) in enumerate(zip(items, toks)):
         for g in set(grams(t)):
-            by_gram[g]["srcs"].add(it["src"])
+            by_gram[g]["srcs"].add(it.get("pub", it["src"]))
             by_gram[g]["idx"].append(i)
 
     # À 1 700 articles, "france" ou "prison" sont des mots fréquents, pas des
@@ -241,9 +244,10 @@ def topics(items: list, stop: set, top: int = 20, min_sources: int = 3) -> list[
         mem = sorted(({**items[i]} for i in set(d["idx"])),
                      key=lambda m: m["time"], reverse=True)
         seen, heads = set(), []
-        for m in mem:                        # une source = une ligne en priorité
-            if m["src"] not in seen or len(heads) < 4:
-                seen.add(m["src"])
+        for m in mem:                        # un titre = une ligne en priorité
+            p = m.get("pub", m["src"])
+            if p not in seen or len(heads) < 4:
+                seen.add(p)
                 heads.append({"src": m["src"], "title": m["title"],
                               "time": m["time"][11:16], "link": m["link"]})
             if len(heads) >= 6:
@@ -306,7 +310,7 @@ def cluster(items: list, stop: set, min_idf: float = 2.2,
             for w, x in vecs[i].items():
                 acc[w] += x
         terms = [w for w, _ in sorted(acc.items(), key=lambda kv: -kv[1])[:6]]
-        srcs = sorted({m["src"] for m in mem})
+        srcs = sorted({m.get("pub", m["src"]) for m in mem})
         titles = {norm_key(m["title"]) for m in mem}
         out.append({
             "n_sources": len(srcs), "n_items": len(mem),

@@ -8,116 +8,289 @@
 # ============================================================
 
 national:
-  # --- Quotidiens nationaux ---
-  - {name: "Le Monde",            url: "https://www.lemonde.fr/rss/une.xml",                         domain: "lemonde.fr"}
-  - {name: "Le Monde / Politique", url: "https://www.lemonde.fr/politique/rss_full.xml",             domain: "lemonde.fr"}
-  - {name: "Le Figaro",           url: "https://www.lefigaro.fr/rss/figaro_actualites.xml",          domain: "lefigaro.fr"}
-  - {name: "Le Figaro / Politique", url: "https://www.lefigaro.fr/rss/figaro_politique.xml",         domain: "lefigaro.fr"}
-  - {name: "Libération",          url: "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml", domain: "liberation.fr"}
-  - {name: "Les Echos",           url: "https://services.lesechos.fr/rss/les-echos-politique.xml",   domain: "lesechos.fr"}
-  - {name: "Les Echos / Éco",     url: "https://services.lesechos.fr/rss/les-echos-economie.xml",    domain: "lesechos.fr"}
-  - {name: "La Croix",            url: "https://www.la-croix.com/RSS/UNIVERS_WFRA",                  domain: "la-croix.com"}
-  - {name: "Le Parisien",         url: "https://feeds.leparisien.fr/leparisien/rss",                 domain: "leparisien.fr"}
-  - {name: "Le Parisien / Politique", url: "https://feeds.leparisien.fr/leparisien/rss/politique",   domain: "leparisien.fr"}
-  - {name: "L'Humanité",          url: "https://www.humanite.fr/rss",                                domain: "humanite.fr"}
-  - {name: "L'Opinion",           url: "https://www.lopinion.fr/rss",                                domain: "lopinion.fr"}
-  - {name: "La Tribune",          url: "https://www.latribune.fr/feed.xml",                          domain: "latribune.fr"}
-  - {name: "20 Minutes",          url: "https://www.20minutes.fr/feeds/rss-une.xml",                 domain: "20minutes.fr"}
-
-  # --- Hebdos & magazines ---
-  - {name: "L'Express",           url: "https://www.lexpress.fr/rss/alaune.xml",                     domain: "lexpress.fr"}
-  - {name: "Le Point",            url: "https://www.lepoint.fr/rss.xml",                             domain: "lepoint.fr"}
-  - {name: "L'Obs",               url: "https://www.nouvelobs.com/rss.xml",                          domain: "nouvelobs.com"}
-  - {name: "Marianne",            url: "https://www.marianne.net/rss.xml",                           domain: "marianne.net"}
-  - {name: "Challenges",          url: "https://www.challenges.fr/rss.xml",                          domain: "challenges.fr"}
-  - {name: "Le JDD",              url: "https://www.lejdd.fr/rss.xml",                               domain: "lejdd.fr"}
-  - {name: "Mediapart",           url: "https://www.mediapart.fr/articles/feed",                     domain: "mediapart.fr"}
-
-  # --- Audiovisuel & radio ---
-  - {name: "franceinfo",          url: "https://www.francetvinfo.fr/titres.rss",                     domain: "francetvinfo.fr"}
-  - {name: "franceinfo / Politique", url: "https://www.francetvinfo.fr/politique.rss",               domain: "francetvinfo.fr"}
-  - {name: "France Inter",        url: "https://www.radiofrance.fr/franceinter/rss",                 domain: "radiofrance.fr"}
-  - {name: "France Culture",      url: "https://www.radiofrance.fr/franceculture/rss",               domain: "radiofrance.fr"}
-  - {name: "RFI France",          url: "https://www.rfi.fr/fr/france/rss",                           domain: "rfi.fr"}
-  - {name: "BFMTV",               url: "https://www.bfmtv.com/rss/news-24-7/",                       domain: "bfmtv.com"}
-  - {name: "TF1 Info",            url: "https://www.tf1info.fr/rss/",                                domain: "tf1info.fr"}
-  - {name: "Europe 1",            url: "https://www.europe1.fr/rss.xml",                             domain: "europe1.fr"}
-  - {name: "RTL",                 url: "https://www.rtl.fr/sites/default/files/rss/actu.xml",        domain: "rtl.fr"}
-  - {name: "CNEWS",               url: "https://www.cnews.fr/rss.xml",                               domain: "cnews.fr"}
-
-  # --- Institutionnel & affaires européennes ---
-  - {name: "Public Sénat",        url: "https://www.publicsenat.fr/rss.xml",                         domain: "publicsenat.fr"}
-  - {name: "LCP",                 url: "https://lcp.fr/rss",                                         domain: "lcp.fr"}
-  - {name: "Euractiv France",     url: "https://www.euractiv.fr/feed/",                              domain: "euractiv.fr"}
-  - {name: "Toute l'Europe",      url: "https://www.touteleurope.eu/feed/",                          domain: "touteleurope.eu"}
-
+- name: Le Monde
+  url: https://www.lemonde.fr/rss/une.xml
+  domain: lemonde.fr
+- name: Le Monde / Politique
+  url: https://www.lemonde.fr/politique/rss_full.xml
+  domain: lemonde.fr
+- name: Le Figaro
+  url: https://www.lefigaro.fr/rss/figaro_actualites.xml
+  domain: lefigaro.fr
+- name: Le Figaro / Politique
+  url: https://www.lefigaro.fr/rss/figaro_politique.xml
+  domain: lefigaro.fr
+- name: Libération
+  url: https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml
+  domain: liberation.fr
+- name: Les Echos
+  url: https://services.lesechos.fr/rss/les-echos-politique.xml
+  domain: lesechos.fr
+- name: Les Echos / Éco
+  url: https://services.lesechos.fr/rss/les-echos-economie.xml
+  domain: lesechos.fr
+- name: La Croix
+  url: https://www.la-croix.com/RSS/UNIVERS_WFRA
+  domain: la-croix.com
+- name: Le Parisien
+  url: https://feeds.leparisien.fr/leparisien/rss
+  domain: leparisien.fr
+- name: Le Parisien / Politique
+  url: https://feeds.leparisien.fr/leparisien/rss/politique
+  domain: leparisien.fr
+- name: L'Humanité
+  url: https://www.humanite.fr/rss
+  domain: humanite.fr
+- name: L'Opinion
+  url: https://www.lopinion.fr/rss
+  domain: lopinion.fr
+- name: La Tribune
+  url: https://www.latribune.fr/feed.xml
+  domain: latribune.fr
+- name: 20 Minutes
+  url: https://www.20minutes.fr/feeds/rss-une.xml
+  domain: 20minutes.fr
+- name: L'Express
+  url: https://www.lexpress.fr/rss/alaune.xml
+  domain: lexpress.fr
+- name: Le Point
+  url: https://www.lepoint.fr/rss.xml
+  domain: lepoint.fr
+- name: L'Obs
+  url: https://www.nouvelobs.com/rss.xml
+  domain: nouvelobs.com
+- name: Marianne
+  url: https://www.marianne.net/rss.xml
+  domain: marianne.net
+- name: Challenges
+  url: https://www.challenges.fr/rss.xml
+  domain: challenges.fr
+- name: Le JDD
+  url: https://www.lejdd.fr/rss.xml
+  domain: lejdd.fr
+- name: Mediapart
+  url: https://www.mediapart.fr/articles/feed
+  domain: mediapart.fr
+- name: franceinfo
+  url: https://www.francetvinfo.fr/titres.rss
+  domain: francetvinfo.fr
+- name: franceinfo / Politique
+  url: https://www.francetvinfo.fr/politique.rss
+  domain: francetvinfo.fr
+- name: France Inter
+  url: https://www.radiofrance.fr/franceinter/rss
+  domain: radiofrance.fr
+- name: France Culture
+  url: https://www.radiofrance.fr/franceculture/rss
+  domain: radiofrance.fr
+- name: RFI France
+  url: https://www.rfi.fr/fr/france/rss
+  domain: rfi.fr
+- name: BFMTV
+  url: https://www.bfmtv.com/rss/news-24-7/
+  domain: bfmtv.com
+- name: TF1 Info
+  url: https://www.tf1info.fr/rss/
+  domain: tf1info.fr
+- name: Europe 1
+  url: https://www.europe1.fr/rss.xml
+  domain: europe1.fr
+- name: RTL
+  url: https://www.rtl.fr/sites/default/files/rss/actu.xml
+  domain: rtl.fr
+- name: CNEWS
+  url: https://www.cnews.fr/rss.xml
+  domain: cnews.fr
+- name: Public Sénat
+  url: https://www.publicsenat.fr/rss.xml
+  domain: publicsenat.fr
+- name: LCP
+  url: https://lcp.fr/rss
+  domain: lcp.fr
+- name: Euractiv France
+  url: https://www.euractiv.fr/feed/
+  domain: euractiv.fr
+- name: Toute l'Europe
+  url: https://www.touteleurope.eu/feed/
+  domain: touteleurope.eu
+- name: Le Monde / Économie
+  url: https://www.lemonde.fr/economie/rss_full.xml
+  domain: lemonde.fr
+- name: Le Figaro / Économie
+  url: https://www.lefigaro.fr/rss/figaro_economie.xml
+  domain: lefigaro.fr
+- name: Le Parisien / Économie
+  url: https://feeds.leparisien.fr/leparisien/rss/economie
+  domain: leparisien.fr
+- name: franceinfo / Économie
+  url: https://www.francetvinfo.fr/economie.rss
+  domain: francetvinfo.fr
+- name: Le Monde / Société
+  url: https://www.lemonde.fr/societe/rss_full.xml
+  domain: lemonde.fr
+- name: franceinfo / Société
+  url: https://www.francetvinfo.fr/societe.rss
+  domain: francetvinfo.fr
+- name: Le Monde / International
+  url: https://www.lemonde.fr/international/rss_full.xml
+  domain: lemonde.fr
+- name: Libération / Économie
+  url: https://www.liberation.fr/arc/outboundfeeds/rss-section/economie/?outputType=xml
+  domain: liberation.fr
 pqr:
-  # --- Groupe Ouest-France / SIPA ---
-  - {name: "Ouest-France",              url: "https://www.ouest-france.fr/rss/une",                  domain: "ouest-france.fr"}
-  - {name: "Le Courrier de l'Ouest",    url: "https://www.courrierdelouest.fr/rss/une",              domain: "courrierdelouest.fr"}
-  - {name: "Le Maine Libre",            url: "https://www.lemainelibre.fr/rss/une",                  domain: "lemainelibre.fr"}
-  - {name: "Presse Océan",              url: "https://www.presseocean.fr/rss/une",                   domain: "presseocean.fr"}
-
-  # --- Groupe Sud Ouest ---
-  - {name: "Sud Ouest",                 url: "https://www.sudouest.fr/essentiel/rss.xml",            domain: "sudouest.fr"}
-  - {name: "Charente Libre",            url: "https://www.charentelibre.fr/rss.xml",                 domain: "charentelibre.fr"}
-  - {name: "La République des Pyrénées", url: "https://www.larepubliquedespyrenees.fr/rss.xml",      domain: "larepubliquedespyrenees.fr"}
-  - {name: "L'Éclair des Pyrénées",     url: "https://www.lesaffiches.fr/rss.xml",                   domain: "larepubliquedespyrenees.fr"}
-  - {name: "La Dordogne Libre",         url: "https://www.dordognelibre.fr/rss.xml",                 domain: "dordognelibre.fr"}
-
-  # --- Groupe La Dépêche ---
-  - {name: "La Dépêche du Midi",        url: "https://www.ladepeche.fr/rss.xml",                     domain: "ladepeche.fr"}
-  - {name: "Midi Libre",                url: "https://www.midilibre.fr/rss.xml",                     domain: "midilibre.fr"}
-  - {name: "L'Indépendant",             url: "https://www.lindependant.fr/rss.xml",                  domain: "lindependant.fr"}
-  - {name: "Centre Presse Aveyron",     url: "https://www.centrepresseaveyron.fr/rss.xml",           domain: "centrepresseaveyron.fr"}
-  - {name: "Le Petit Bleu d'Agen",      url: "https://www.petitbleu.fr/rss.xml",                     domain: "petitbleu.fr"}
-
-  # --- Groupe EBRA (Est / Rhône-Alpes / Bourgogne) ---
-  - {name: "Le Dauphiné Libéré",        url: "https://www.ledauphine.com/rss",                       domain: "ledauphine.com"}
-  - {name: "Le Progrès",                url: "https://www.leprogres.fr/rss",                         domain: "leprogres.fr"}
-  - {name: "L'Est Républicain",         url: "https://www.estrepublicain.fr/rss",                    domain: "estrepublicain.fr"}
-  - {name: "Le Républicain Lorrain",    url: "https://www.republicain-lorrain.fr/rss",               domain: "republicain-lorrain.fr"}
-  - {name: "Vosges Matin",              url: "https://www.vosgesmatin.fr/rss",                       domain: "vosgesmatin.fr"}
-  - {name: "DNA",                       url: "https://www.dna.fr/rss",                               domain: "dna.fr"}
-  - {name: "L'Alsace",                  url: "https://www.lalsace.fr/rss",                           domain: "lalsace.fr"}
-  - {name: "Le Bien Public",            url: "https://www.bienpublic.com/rss",                       domain: "bienpublic.com"}
-  - {name: "Le Journal de Saône-et-Loire", url: "https://www.lejsl.com/rss",                         domain: "lejsl.com"}
-
-  # --- Groupe Centre France ---
-  - {name: "La Montagne",               url: "https://www.lamontagne.fr/rss.xml",                    domain: "lamontagne.fr"}
-  - {name: "Le Populaire du Centre",    url: "https://www.lepopulaire.fr/rss.xml",                   domain: "lepopulaire.fr"}
-  - {name: "La République du Centre",   url: "https://www.larep.fr/rss.xml",                         domain: "larep.fr"}
-  - {name: "L'Écho Républicain",        url: "https://www.lechorepublicain.fr/rss.xml",              domain: "lechorepublicain.fr"}
-  - {name: "Le Berry Républicain",      url: "https://www.leberry.fr/rss.xml",                       domain: "leberry.fr"}
-  - {name: "Le Journal du Centre",      url: "https://www.lejdc.fr/rss.xml",                         domain: "lejdc.fr"}
-  - {name: "L'Yonne Républicaine",      url: "https://www.lyonne.fr/rss.xml",                        domain: "lyonne.fr"}
-
-  # --- Groupe Rossel / Voix du Nord ---
-  - {name: "La Voix du Nord",           url: "https://www.lavoixdunord.fr/rss/a-la-une.xml",         domain: "lavoixdunord.fr"}
-  - {name: "Nord Littoral",             url: "https://www.nordlittoral.fr/rss",                      domain: "nordlittoral.fr"}
-  - {name: "Le Courrier Picard",        url: "https://www.courrier-picard.fr/rss",                   domain: "courrier-picard.fr"}
-  - {name: "L'Union - L'Ardennais",     url: "https://www.lunion.fr/rss",                            domain: "lunion.fr"}
-  - {name: "L'Est-Éclair",              url: "https://www.lest-eclair.fr/rss",                       domain: "lest-eclair.fr"}
-  - {name: "Libération Champagne",      url: "https://www.liberation-champagne.fr/rss",              domain: "liberation-champagne.fr"}
-  - {name: "Le Journal de la Haute-Marne", url: "https://www.jhm.fr/rss",                            domain: "jhm.fr"}
-  - {name: "Paris-Normandie",           url: "https://www.paris-normandie.fr/rss",                   domain: "paris-normandie.fr"}
-  - {name: "La Presse de la Manche",    url: "https://www.lapressedelamanche.fr/rss",                domain: "lapressedelamanche.fr"}
-
-  # --- Groupe Nice-Matin / Provence / Corse ---
-  - {name: "Nice-Matin",                url: "https://www.nicematin.com/rss",                        domain: "nicematin.com"}
-  - {name: "Var-Matin",                 url: "https://www.varmatin.com/rss",                         domain: "varmatin.com"}
-  - {name: "Monaco-Matin",              url: "https://www.monacomatin.mc/rss",                       domain: "monacomatin.mc"}
-  - {name: "La Provence",               url: "https://www.laprovence.com/rss",                       domain: "laprovence.com"}
-  - {name: "Corse-Matin",               url: "https://www.corsematin.com/rss",                       domain: "corsematin.com"}
-  - {name: "La Marseillaise",           url: "https://www.lamarseillaise.fr/rss",                    domain: "lamarseillaise.fr"}
-
-  # --- Ouest & Centre-Ouest ---
-  - {name: "Le Télégramme",             url: "https://www.letelegramme.fr/rss.xml",                  domain: "letelegramme.fr"}
-  - {name: "La Nouvelle République",    url: "https://www.lanouvellerepublique.fr/rss",              domain: "lanouvellerepublique.fr"}
-  - {name: "Centre Presse Vienne",      url: "https://www.centre-presse.fr/rss",                     domain: "centre-presse.fr"}
-
-  # --- Outre-mer ---
-  - {name: "Journal de l'île (Réunion)", url: "https://www.clicanoo.re/rss",                         domain: "clicanoo.re"}
-  - {name: "France-Antilles Martinique", url: "https://www.martinique.franceantilles.fr/rss",        domain: "martinique.franceantilles.fr"}
-  - {name: "France-Antilles Guadeloupe", url: "https://www.guadeloupe.franceantilles.fr/rss",        domain: "guadeloupe.franceantilles.fr"}
-  - {name: "Les Nouvelles Calédoniennes", url: "https://www.lnc.nc/rss",                             domain: "lnc.nc"}
+- name: Ouest-France
+  url: https://www.ouest-france.fr/rss/une
+  domain: ouest-france.fr
+- name: Le Courrier de l'Ouest
+  url: https://www.courrierdelouest.fr/rss/une
+  domain: courrierdelouest.fr
+- name: Le Maine Libre
+  url: https://www.lemainelibre.fr/rss/une
+  domain: lemainelibre.fr
+- name: Presse Océan
+  url: https://www.presseocean.fr/rss/une
+  domain: presseocean.fr
+- name: Sud Ouest
+  url: https://www.sudouest.fr/essentiel/rss.xml
+  domain: sudouest.fr
+- name: Charente Libre
+  url: https://www.charentelibre.fr/rss.xml
+  domain: charentelibre.fr
+- name: La République des Pyrénées
+  url: https://www.larepubliquedespyrenees.fr/rss.xml
+  domain: larepubliquedespyrenees.fr
+- name: L'Éclair des Pyrénées
+  url: https://www.lesaffiches.fr/rss.xml
+  domain: larepubliquedespyrenees.fr
+- name: La Dordogne Libre
+  url: https://www.dordognelibre.fr/rss.xml
+  domain: dordognelibre.fr
+- name: La Dépêche du Midi
+  url: https://www.ladepeche.fr/rss.xml
+  domain: ladepeche.fr
+- name: Midi Libre
+  url: https://www.midilibre.fr/rss.xml
+  domain: midilibre.fr
+- name: L'Indépendant
+  url: https://www.lindependant.fr/rss.xml
+  domain: lindependant.fr
+- name: Centre Presse Aveyron
+  url: https://www.centrepresseaveyron.fr/rss.xml
+  domain: centrepresseaveyron.fr
+- name: Le Petit Bleu d'Agen
+  url: https://www.petitbleu.fr/rss.xml
+  domain: petitbleu.fr
+- name: Le Dauphiné Libéré
+  url: https://www.ledauphine.com/rss
+  domain: ledauphine.com
+- name: Le Progrès
+  url: https://www.leprogres.fr/rss
+  domain: leprogres.fr
+- name: L'Est Républicain
+  url: https://www.estrepublicain.fr/rss
+  domain: estrepublicain.fr
+- name: Le Républicain Lorrain
+  url: https://www.republicain-lorrain.fr/rss
+  domain: republicain-lorrain.fr
+- name: Vosges Matin
+  url: https://www.vosgesmatin.fr/rss
+  domain: vosgesmatin.fr
+- name: DNA
+  url: https://www.dna.fr/rss
+  domain: dna.fr
+- name: L'Alsace
+  url: https://www.lalsace.fr/rss
+  domain: lalsace.fr
+- name: Le Bien Public
+  url: https://www.bienpublic.com/rss
+  domain: bienpublic.com
+- name: Le Journal de Saône-et-Loire
+  url: https://www.lejsl.com/rss
+  domain: lejsl.com
+- name: La Montagne
+  url: https://www.lamontagne.fr/rss.xml
+  domain: lamontagne.fr
+- name: Le Populaire du Centre
+  url: https://www.lepopulaire.fr/rss.xml
+  domain: lepopulaire.fr
+- name: La République du Centre
+  url: https://www.larep.fr/rss.xml
+  domain: larep.fr
+- name: L'Écho Républicain
+  url: https://www.lechorepublicain.fr/rss.xml
+  domain: lechorepublicain.fr
+- name: Le Berry Républicain
+  url: https://www.leberry.fr/rss.xml
+  domain: leberry.fr
+- name: Le Journal du Centre
+  url: https://www.lejdc.fr/rss.xml
+  domain: lejdc.fr
+- name: L'Yonne Républicaine
+  url: https://www.lyonne.fr/rss.xml
+  domain: lyonne.fr
+- name: La Voix du Nord
+  url: https://www.lavoixdunord.fr/rss/a-la-une.xml
+  domain: lavoixdunord.fr
+- name: Nord Littoral
+  url: https://www.nordlittoral.fr/rss
+  domain: nordlittoral.fr
+- name: Le Courrier Picard
+  url: https://www.courrier-picard.fr/rss
+  domain: courrier-picard.fr
+- name: L'Union - L'Ardennais
+  url: https://www.lunion.fr/rss
+  domain: lunion.fr
+- name: L'Est-Éclair
+  url: https://www.lest-eclair.fr/rss
+  domain: lest-eclair.fr
+- name: Libération Champagne
+  url: https://www.liberation-champagne.fr/rss
+  domain: liberation-champagne.fr
+- name: Le Journal de la Haute-Marne
+  url: https://www.jhm.fr/rss
+  domain: jhm.fr
+- name: Paris-Normandie
+  url: https://www.paris-normandie.fr/rss
+  domain: paris-normandie.fr
+- name: La Presse de la Manche
+  url: https://www.lapressedelamanche.fr/rss
+  domain: lapressedelamanche.fr
+- name: Nice-Matin
+  url: https://www.nicematin.com/rss
+  domain: nicematin.com
+- name: Var-Matin
+  url: https://www.varmatin.com/rss
+  domain: varmatin.com
+- name: Monaco-Matin
+  url: https://www.monacomatin.mc/rss
+  domain: monacomatin.mc
+- name: La Provence
+  url: https://www.laprovence.com/rss
+  domain: laprovence.com
+- name: Corse-Matin
+  url: https://www.corsematin.com/rss
+  domain: corsematin.com
+- name: La Marseillaise
+  url: https://www.lamarseillaise.fr/rss
+  domain: lamarseillaise.fr
+- name: Le Télégramme
+  url: https://www.letelegramme.fr/rss.xml
+  domain: letelegramme.fr
+- name: La Nouvelle République
+  url: https://www.lanouvellerepublique.fr/rss
+  domain: lanouvellerepublique.fr
+- name: Centre Presse Vienne
+  url: https://www.centre-presse.fr/rss
+  domain: centre-presse.fr
+- name: Journal de l'île (Réunion)
+  url: https://www.clicanoo.re/rss
+  domain: clicanoo.re
+- name: France-Antilles Martinique
+  url: https://www.martinique.franceantilles.fr/rss
+  domain: martinique.franceantilles.fr
+- name: France-Antilles Guadeloupe
+  url: https://www.guadeloupe.franceantilles.fr/rss
+  domain: guadeloupe.franceantilles.fr
+- name: Les Nouvelles Calédoniennes
+  url: https://www.lnc.nc/rss
+  domain: lnc.nc
