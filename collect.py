@@ -127,6 +127,24 @@ def collect(feeds: dict) -> tuple[list, list]:
     return items, health
 
 # ------------------------------------------------------- regroupement TF-IDF
+NUM_WORDS = set("un une deux trois quatre cinq six sept huit neuf dix onze douze "
+                "treize quatorze quinze seize vingt trente quarante cinquante "
+                "soixante cent cents mille premier premiere second seconde".split())
+
+def source_noise(feeds: dict) -> set:
+    """Noms des journaux : ils saturent les flux (« Les Echos », « TF1 », « RTL »
+    reviennent dans chaque chapô) sans jamais constituer un sujet."""
+    out = set()
+    for dim in ("national", "pqr"):
+        for s in feeds.get(dim, []):
+            for part in re.split(r"[^A-Za-zÀ-ÿ0-9]+",
+                                 s["name"] + " " + s.get("domain", "")):
+                if len(part) >= 2:
+                    out.add(strip_accents(part.lower()))
+    return out | {"fr", "com", "info", "actu", "actualite", "actualites",
+                  "journal", "quotidien", "redaction", "abonnes", "article",
+                  "lire", "edition", "video", "photos", "direct"}
+
 def tokens_of(it: dict, stop: set) -> list[str]:
     """Mots significatifs d'un titre. Découpe les élisions (l'Assemblée ->
     assemblee) et les traits d'union, qui sinon cassent les rapprochements."""
@@ -139,7 +157,13 @@ def tokens_of(it: dict, stop: set) -> list[str]:
         low = strip_accents(w.lower())
         if low in stop or len(low) < 2:
             continue
-        if len(low) >= 4 or (w.isupper() and len(w) >= 2) or low.isdigit():
+        if low in NUM_WORDS:
+            continue
+        if low.isdigit():                     # un nombre nu n'est pas un sujet,
+            if len(low) == 4 and 1900 <= int(low) <= 2099:       # sauf une année
+                toks.append(low)
+            continue
+        if len(low) >= 4 or (w.isupper() and len(w) >= 2):
             toks.append(low)
     return toks
 
@@ -166,7 +190,7 @@ def tfidf(items: list, stop: set):
         sets.append(set(t))
     return toks, df, idf, vecs, sets
 
-def topics(items: list, stop: set, top: int = 25, min_sources: int = 2) -> list[dict]:
+def topics(items: list, stop: set, top: int = 30, min_sources: int = 3) -> list[dict]:
     """Sujets classés par NOMBRE DE SOURCES DISTINCTES qui les mentionnent.
     C'est la mesure qui répond à "les 5 sujets les plus mentionnés" : robuste
     aux formulations différentes, là où le regroupement de documents échoue."""
@@ -180,22 +204,26 @@ def topics(items: list, stop: set, top: int = 25, min_sources: int = 2) -> list[
             by_gram[g]["srcs"].add(it["src"])
             by_gram[g]["idx"].append(i)
 
-    ceiling = max(3, int(0.65 * n))          # un terme omniprésent n'est pas un sujet
-    cand = {g: d for g, d in by_gram.items()
-            if len(d["srcs"]) >= min_sources and len(d["idx"]) <= ceiling}
-
-    # préfère le bigramme à l'unigramme quand il couvre les mêmes articles
-    drop = set()
-    for g in cand:
+    # À 1 700 articles, "france" ou "prison" sont des mots fréquents, pas des
+    # sujets. Un unigramme ne devient un sujet que s'il est RARE ; un bigramme,
+    # naturellement plus spécifique, est admis plus largement.
+    cap_uni = max(4, int(0.012 * n))
+    cap_bi = max(6, int(0.100 * n))
+    cand = {}
+    for g, d in by_gram.items():
+        if len(d["srcs"]) < min_sources:
+            continue
+        nb = len(set(d["idx"]))
         if " " in g:
-            for part in g.split(" "):
-                c = cand.get(part)
-                if c and len(c["idx"]) <= len(cand[g]["idx"]) * 1.5:
-                    drop.add(part)
-    cand = {g: d for g, d in cand.items() if g not in drop}
+            if nb <= cap_bi:
+                cand[g] = d
+        elif nb <= cap_uni and len(g) >= 5:
+            cand[g] = d
 
-    # Déduplication : deux termes qui désignent les mêmes articles ne font
-    # qu'un sujet. On garde le plus spécifique et on écarte ses doublons.
+    # Déduplication : deux termes qui recouvrent les mêmes articles ne font
+    # qu'un sujet. On garde le plus spécifique. On s'arrête là volontairement :
+    # fusionner plus loin reviendrait à relier des histoires sans rapport par
+    # un mot générique. Le rapprochement final est fait à la lecture.
     ordered = sorted(cand.items(),
                      key=lambda kv: (-len(kv[1]["srcs"]), -len(kv[1]["idx"]),
                                      -kv[0].count(" ")))
@@ -373,8 +401,9 @@ def main() -> int:
 
     feeds = yaml.safe_load((ROOT / "feeds.yaml").read_text("utf-8"))
     kw = yaml.safe_load((ROOT / "keywords.yaml").read_text("utf-8"))
-    stop = set(kw["stopwords"].split())
+    stop = {strip_accents(w) for w in kw["stopwords"].split()}
 
+    stop |= source_noise(feeds)
     items, health = collect(feeds)
 
     if args.check:

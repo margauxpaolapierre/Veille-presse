@@ -17,9 +17,6 @@ ue:
   - von der leyen
   - commissaire européen
   - commissaire européenne
-  - eurodéputé
-  - eurodéputée
-  - députés européens
   - directive européenne
   - règlement européen
   - législation européenne
@@ -53,22 +50,37 @@ ue:
   - antónio costa
   - antonio costa
   - kaja kallas
-  - séjourné
-  - sejourne
-  - erasmus
   - politique de cohésion
   - semestre européen
   - procédure d'infraction
   - aide d'état
   - aides d'état
+  - ue
+  - stéphane séjourné
+  - budget de l'ue
+  - sommet de l'ue
+  - normes européennes
+  - réglementation européenne
+  - subventions européennes
+  - crédits européens
+  - programme européen
+  - feader
+  - natura 2000
+  - quotas européens
+  - directive bruxelles
+  - commissaire
+  - vote à strasbourg
   weak:
   - europe
   - européen
   - européenne
   - européens
   - européennes
-  - ue
   - communautaire
+  - eurodéputé
+  - eurodéputée
+  - députés européens
+  - erasmus
   exclude:
   - championnat d'europe
   - coupe d'europe
@@ -103,19 +115,15 @@ presidentielle:
   course:
   - '2027'
   - primaire
-  - candidature
+  - intentions de vote
   - investiture
-  - sondage
-  - meeting
-  - campagne
-  - électorat
-  - élection
-  - débat télévisé
-  - ralliement
   - parrainages
+  - course à l'élysée
   - second tour
   - premier tour
-  - programme présidentiel
+  - meeting de campagne
+  - campagne présidentielle
+  - candidat à l'élysée
   personnalites:
   - bardella
   - marine le pen
